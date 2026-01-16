@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamour Toolkit | Pi Network</title>
+    
+    <script src="https://cdn.jsdelivr.net/gh/gzuidhof/coi-serviceworker@latest/coi-serviceworker.min.js"></script>
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <select id="lang-selector" class="lang-dropdown">
+            <option value="sw">Kiswahili</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    <h1 id="app-title">Lamour Toolkit</h1>
+    <div class="user-panel" id="login-btn">Bonyeza hapa ku-Login na Pi</div>
+</header>
+
+<div class="main-container">
+    <div class="tools-grid">
+        <div class="card locked" data-tool="PDF-to-WORD"><i>📄</i><p>PDF kwenda Word</p></div>
+        <div class="card locked" data-tool="WORD-to-PDF"><i>📂</i><p>Word kwenda PDF</p></div>
+        <div class="card locked" data-tool="COMPRESS-PDF"><i>🗜️</i><p>Compress PDF</p></div>
+        <div class="card locked" data-tool="MP4-to-MP3"><i>🎵</i><p>MP4 kwenda MP3</p></div>
+        <div class="card locked" data-tool="COMPRESS-VIDEO"><i>📉</i><p>Compress Video</p></div>
+        <div class="card locked" data-tool="AI-DUBBING"><i>🌐</i><p>AI Dubbing & Tafsiri</p></div>
+        <div class="card locked wa-card" data-tool="WA-STATUS"><i>✂️</i><p>WA Status Splitter</p></div>
+        <div class="card locked" data-tool="PDF-TRANSLATE"><i>🌍</i><p>PDF to Any Language</p></div>
+    </div>
+
+    <div class="upload-section">
+        <h3 id="status-text">Tafadhali Login Kwanza</h3>
+        
+        <div id="language-target-box" style="display:none; margin-bottom: 15px;">
+            <label id="label-target">Chagua Lugha ya PDF:</label>
+            <select id="target-lang-pdf" class="lang-dropdown">
+                <option value="en">English</option>
+                <option value="sw">Kiswahili</option>
+                <option value="fr">French</option>
+            </select>
+        </div>
+
+        <input type="file" id="fileInput" hidden>
+        <button id="upload-trigger">Bofya hapa kuchagua File</button>
+        <div id="file-display" style="margin-top:15px; font-weight:bold; color:#673ab7;"></div>
+        
+        <button class="btn-convert" id="convert-btn" disabled>Anza Kazi</button>
+
+        <div id="progress-container" style="display:none; margin-top: 25px;">
+            <span id="progress-text">Inatayarisha Injini...</span>
+            <div class="progress-bg">
+                <div id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { FFmpeg } from 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.6/dist/umd/ffmpeg.js';
+    import { fetchFile, toBlobURL } from 'https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js';
+    window.FFmpeg = FFmpeg;
+    window.fetchFile = fetchFile;
+    window.toBlobURL = toBlobURL;
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

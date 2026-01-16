@@ -1,0 +1,21 @@
+:root { --primary: #673ab7; --white: #ffffff; --bg: #f0f2f5; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; flex-direction: column; align-items: center; }
+header { width: 100%; background: var(--primary); color: white; padding: 20px 0; text-align: center; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; position: relative; }
+.header-top { position: absolute; top: 10px; right: 20px; }
+.lang-dropdown { padding: 5px 10px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; }
+.user-panel { background: rgba(255,255,255,0.2); padding: 10px 25px; border-radius: 25px; margin-top: 10px; cursor: pointer; border: 1.5px solid white; display: inline-block; font-weight: bold; }
+.main-container { max-width: 1000px; width: 95%; padding: 20px; }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 20px; }
+.card { background: white; padding: 15px; border-radius: 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; border: 2px solid transparent; }
+.card:hover { transform: scale(1.05); border-color: var(--primary); }
+.card.locked { opacity: 0.5; filter: grayscale(1); }
+.card i { font-size: 1.8rem; display: block; margin-bottom: 5px; }
+.card p { margin: 0; font-size: 0.8rem; font-weight: bold; }
+.wa-card { background: linear-gradient(135deg, #25D366, #128C7E); color: white; }
+.upload-section { background: white; width: 100%; margin-top: 25px; padding: 30px; border-radius: 20px; text-align: center; }
+#upload-trigger { border: 2px dashed var(--primary); background: #f9f9f9; padding: 20px; width: 100%; border-radius: 15px; cursor: pointer; font-weight: bold; color: #666; }
+.btn-convert { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 30px; font-size: 1rem; cursor: pointer; width: 80%; margin-top: 20px; font-weight: bold; }
+.btn-convert:disabled { background: #ccc; }
+#progress-container { width: 80%; margin: 20px auto; }
+.progress-bg { width: 100%; background: #eee; height: 12px; border-radius: 10px; overflow: hidden; }
+#progress-bar { width: 0%; height: 100%; background: #4caf50; transition: width 0.3s; }
